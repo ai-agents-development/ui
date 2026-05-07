@@ -2,6 +2,41 @@
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
+## Vercel Deployment
+
+This project is configured for Vercel deployment via `vercel.json`. Deployments are restricted to the `main` branch.
+
+### Deploy via Vercel CLI
+
+```bash
+npm i -g vercel      # install Vercel CLI (once)
+vercel login         # authenticate
+vercel               # deploy to preview
+vercel --prod        # deploy to production
+```
+
+### Deploy via GitHub Integration
+
+1. Push to GitHub and import the repo at [vercel.com/new](https://vercel.com/new).
+1. Vercel auto-detects the Vite framework — no build settings changes needed.
+1. Set the required environment variable:
+
+| Variable      | Description                     | Example                        |
+|---------------|---------------------------------|--------------------------------|
+| `VITE_API_URL` | Base URL of the AI backend API | `https://api.yourdomain.com`  |
+
+1. Only pushes to `main` trigger production deployments (configured in `vercel.json`).
+
+### Environment Variables
+
+Copy `.env.example` to `.env` for local development:
+
+```bash
+cp .env.example .env
+```
+
+Update `VITE_API_URL` to point to your local or remote backend before running `npm run dev`.
+
 Currently, two official plugins are available:
 
 - [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
